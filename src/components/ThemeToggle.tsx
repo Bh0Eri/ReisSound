@@ -5,14 +5,23 @@ export function ThemeToggle() {
   const [light, setLight] = useState(false);
 
   useEffect(() => {
-    setLight(localStorage.getItem("theme") === "light");
+    const root = document.documentElement;
+    const sync = () => setLight(root.classList.contains("light"));
+    sync();
+    const observer = new MutationObserver(sync);
+    observer.observe(root, { attributes: true, attributeFilter: ["class"] });
+    return () => observer.disconnect();
   }, []);
 
   const toggle = () => {
     const next = !light;
     setLight(next);
     document.documentElement.classList.toggle("light", next);
-    localStorage.setItem("theme", next ? "light" : "dark");
+    try {
+      localStorage.setItem("theme", next ? "light" : "dark");
+    } catch {
+      /* Navegação sem armazenamento local. */
+    }
   };
 
   return (
