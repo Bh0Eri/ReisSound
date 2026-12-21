@@ -4,6 +4,8 @@ Site institucional desenvolvido para a **Reis Sound**, cliente do segmento de so
 
 ## Links do cliente
 
+- [Site oficial da Reis Sound](https://reissound.com.br/)
+
 - **Instagram:** [@reis.sound](https://www.instagram.com/reis.sound/)
 - **Facebook:** [Reis Sound](https://www.facebook.com/reissound/)
 - **Google — perfil, localização e fotos:** [Abrir perfil da Reis Sound no Google](https://share.google/fCv7791CADnioPvGk)
@@ -19,19 +21,20 @@ O site foi pensado para que clientes encontrem rapidamente os serviços e entrem
 
 O catálogo público de produtos foi retirado conforme solicitado pelo cliente. O foco da página inicial passou a ser a apresentação dos serviços da loja.
 
-## Funcionalidades
+## Atendimento
 
-- Página inicial responsiva com apresentação da Reis Sound, foto da fachada, serviços, avaliações e localização.
-- Ícone e identificação visual do site atualizados para a logo da Reis Sound.
-- Catálogo público de produtos removido.
-- Formulário de **orçamento rápido**: o visitante escolhe o serviço e informa o modelo do carro; o site abre o WhatsApp com uma mensagem preenchida.
-- Formulário de **solicitação de agendamento**: o visitante informa serviço, carro, dia e horário preferido; a loja recebe a solicitação pelo WhatsApp para confirmar a disponibilidade.
-- Número de contato unificado para o telefone confirmado pelo cliente, terminado em **0064**.
-- Atalhos para Instagram e Facebook no cabeçalho, na galeria e no rodapé.
-- Galeria com a foto da fachada e links para ver as fotos e publicações do Google, Instagram e Facebook. O conteúdo hospedado nessas plataformas é aberto nos próprios sites.
-- Links para abrir o perfil da loja no Google, consultar a rota e acessar as avaliações.
-- Indicador de aberto/fechado calculado automaticamente com o horário local de São Paulo, usando os horários consultados na ficha do Google: segunda a sábado, das 9h às 19h; domingo fechado.
-- Páginas individuais por serviço, com título e descrição próprios para buscas locais.
+- A Reis Sound é uma loja de som e acessórios automotivos no Grajaú. A página inicial destaca instalações e o diagnóstico de chiados e falhas no áudio do carro. O visitante decide quando enviar a mensagem pelo WhatsApp.
+- O formulário de orçamento reúne serviço, modelo, ano e uma descrição opcional. As páginas de serviço selecionam a opção correspondente.
+- **Solicitar horário** acrescenta dia e hora à mesma mensagem. A loja confirma a disponibilidade pelo WhatsApp. O site não registra reservas.
+- A loja funciona de segunda a sábado, das 9h às 19h, e fecha aos domingos. O formulário rejeita pedidos para datas passadas, domingos e horários fora do expediente no fuso de São Paulo. Os feriados precisam de confirmação.
+- Os seis depoimentos do site original continuam disponíveis, com link para o perfil no Google. A seção de localização mostra a fachada da loja, a rota, o mapa e os links sociais.
+- Os dados comerciais e os textos das páginas estão em `src/lib/loja.ts`. Mantenha o aviso de feriados, os campos do formulário e os dados estruturados alinhados ao atualizar os horários.
+
+## Galeria
+
+A fachada vem do projeto original. A capa e as imagens dos serviços são ilustrações geradas por IA. Elas não documentam trabalhos de clientes.
+
+Para incluir um trabalho, confirme a autorização e verifique se não há placas ou dados pessoais visíveis. Exporte a imagem em WebP sem metadados de localização para `public/trabalhos/`. Em `src/lib/trabalhos.ts`, acrescente ao conjunto `approved` o caminho da foto, o texto alternativo, o modelo, o problema e a solução confirmada. O tipo exige autorização e ausência de placa visível. A galeria aparece automaticamente na página inicial quando há trabalhos aprovados e carrega as imagens sob demanda.
 
 ## Páginas de serviços
 
@@ -45,7 +48,7 @@ As páginas são acessadas pelos seguintes caminhos:
 | Travas elétricas | `/servicos/trava-eletrica-em-sao-paulo` |
 | Bateria automotiva | `/servicos/bateria-automotiva-em-sao-paulo` |
 
-O domínio público do site não foi informado. Assim, os caminhos acima são relativos e podem ser combinados com o domínio quando houver publicação.
+Esses caminhos pertencem a https://reissound.com.br e aparecem em `public/sitemap.xml`. Uma página de serviço inexistente devolve HTTP 404.
 
 ## Tecnologias
 
@@ -66,7 +69,7 @@ O domínio público do site não foi informado. Assim, os caminhos acima são re
 ### Instalação e desenvolvimento
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -78,6 +81,8 @@ O servidor local informa o endereço para abrir no navegador (normalmente `http:
 npm run build
 npm run preview
 ```
+
+A prévia local usa `vite.preview.mjs` para servir os arquivos da pasta `.output/public` e as páginas do Worker Nitro de `.output/server`. Ela é voltada às páginas públicas.
 
 ## Configuração
 
@@ -92,23 +97,11 @@ As URLs das redes sociais já estão configuradas como padrão no site e também
 - `VITE_INSTAGRAM_URL`
 - `VITE_FACEBOOK_URL`
 
-O status de funcionamento usa os horários registrados no código e atualiza a indicação no navegador. Se o horário comercial informado no Google mudar, atualize a configuração correspondente em `src/routes/index.tsx`.
+## Publicação
 
-## Estrutura relevante
+A branch de revisão não altera o site oficial. Depois da aprovação e da publicação pelo fluxo de produção, verifique o HTTPS, o telefone e as rotas no domínio. Teste em aparelhos físicos antes de divulgar o link.
 
-```text
-src/
-├── assets/                 # Imagens usadas pelo site
-├── components/             # Componentes reutilizáveis, logo e tema
-└── routes/
-    ├── index.tsx            # Página inicial, orçamento, agendamento e galeria
-    └── servicos.$slug.tsx   # Páginas locais individuais por serviço
-public/
-└── logo.png                # Logo usada no favicon e ícone do site
-```
-
-## Observações de publicação
-
-- Antes de publicar, configure o domínio do cliente na plataforma de hospedagem.
-- A galeria direciona para as fotos originais nas redes e no Google; os links e o conteúdo dessas plataformas são administrados pelo cliente.
-- O site envia pedidos e solicitações de horário para o WhatsApp **(11) 98970-0064**; a confirmação do agendamento é feita pela loja.
+- Verifique [robots.txt](https://reissound.com.br/robots.txt) e [sitemap.xml](https://reissound.com.br/sitemap.xml) no domínio. O sitemap deve retornar XML com as seis páginas públicas.
+- Na propriedade verificada do [Search Console](https://search.google.com/search-console), envie o sitemap, inspecione as URLs e acompanhe a indexação. Valide o JSON-LD da loja no [Teste de pesquisa aprimorada](https://search.google.com/test/rich-results).
+- Confirme com o responsável a inclusão do domínio oficial na ficha da empresa no Google e na bio do Instagram. Valide prazos e garantias antes de anunciá-los.
+- A página não registra o formulário nem envia eventos de marketing. Se a loja decidir medir cliques no WhatsApp, conte por caminho de página sem parâmetros, mensagem ou dados do veículo. Um clique não comprova um orçamento ou uma venda.
