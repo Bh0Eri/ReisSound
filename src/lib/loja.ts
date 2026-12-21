@@ -18,9 +18,10 @@ export const external = { target: "_blank", rel: "noopener noreferrer" };
 
 const store = {
   "@context": "https://schema.org",
-  "@type": "AutoRepair",
+  "@type": "AutomotiveBusiness",
   "@id": SITE + "/#loja",
   name: "Reis Sound",
+  description: "Loja de som e acessórios automotivos no Grajaú, em São Paulo.",
   telephone: "+" + NUMBER,
   url: SITE + "/",
   image: SITE + "/imagens/loja.webp",
@@ -146,7 +147,7 @@ export const services = [
 export type Service = (typeof services)[number];
 export const quoteOptions = [
   "Som automotivo",
-  "Diagnóstico de chiados e falhas",
+  "Diagnóstico de falhas no som",
   "Instalação de alarme",
   "Vidros elétricos",
   "Travas elétricas",

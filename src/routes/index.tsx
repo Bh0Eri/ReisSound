@@ -69,15 +69,15 @@ function Home() {
               Zona Sul de São Paulo
             </p>
             <h1 id="headline">
-              Som e elétrica
+              Som e acessórios
               <br />
-              automotiva
+              automotivos
               <br />
               <span>no Grajaú</span>
             </h1>
             <p className="lead">
-              Instalação de som e acessórios, diagnóstico de chiados e falhas elétricas no seu
-              carro.
+              Instalamos som, multimídia e alarmes. Também identificamos chiados e falhas no áudio
+              do carro.
             </p>
             <Buttons />
             <a className="rating" href={GOOGLE} {...external}>
@@ -119,8 +119,8 @@ function Home() {
 export const Route = createFileRoute("/")({
   head: () =>
     pageHead(
-      "Som e elétrica automotiva no Grajaú, SP | Reis Sound",
-      "Instalação de som e acessórios, diagnóstico de chiados e falhas elétricas, alarmes, vidros, travas e baterias no Grajaú. Peça um orçamento pelo WhatsApp.",
+      "Som e acessórios automotivos no Grajaú, SP | Reis Sound",
+      "Instalação de som e acessórios automotivos no Grajaú, em São Paulo. Multimídia, alarmes e diagnóstico de chiados no som. Peça um orçamento pelo WhatsApp.",
     ),
   component: Home,
 });

@@ -23,7 +23,7 @@ O catálogo público de produtos foi retirado conforme solicitado pelo cliente. 
 
 ## Atendimento
 
-- A página inicial apresenta a instalação e o diagnóstico de chiados e falhas no Grajaú. O WhatsApp abre uma conversa com o número da loja. O visitante decide quando enviar a mensagem.
+- A Reis Sound é uma loja de som e acessórios automotivos no Grajaú. A página inicial destaca instalações e o diagnóstico de chiados e falhas no áudio do carro. O visitante decide quando enviar a mensagem pelo WhatsApp.
 - O formulário de orçamento reúne serviço, modelo, ano e uma descrição opcional. As páginas de serviço selecionam a opção correspondente.
 - **Solicitar horário** acrescenta dia e hora à mesma mensagem. A loja confirma a disponibilidade pelo WhatsApp. O site não registra reservas.
 - A loja funciona de segunda a sábado, das 9h às 19h, e fecha aos domingos. O formulário rejeita pedidos para datas passadas, domingos e horários fora do expediente no fuso de São Paulo. Os feriados precisam de confirmação.

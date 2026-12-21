@@ -14,7 +14,7 @@ describe("Atendimento da Reis Sound", () => {
     const open = vi.spyOn(window, "open").mockReturnValue(null);
     render(<ContactForm />);
     fireEvent.change(screen.getByRole("combobox"), {
-      target: { value: "Diagnóstico de chiados e falhas" },
+      target: { value: "Diagnóstico de falhas no som" },
     });
     fireEvent.change(screen.getByLabelText("Modelo do carro"), {
       target: { value: " Civic & City " },
@@ -29,7 +29,7 @@ describe("Atendimento da Reis Sound", () => {
     const url = new URL(String(open.mock.calls[0]?.[0]));
     expect(url.origin + url.pathname).toBe("https://wa.me/5511989700064");
     expect(url.searchParams.get("text")).toBe(
-      "Olá, Reis Sound! Gostaria de pedir um orçamento.\nServiço: Diagnóstico de chiados e falhas\nCarro: Civic & City (2018)\nDescrição: Chiado + rádio? #1",
+      "Olá, Reis Sound! Gostaria de pedir um orçamento.\nServiço: Diagnóstico de falhas no som\nCarro: Civic & City (2018)\nDescrição: Chiado + rádio? #1",
     );
   });
   it("pede confirmação e omite descrição vazia", () => {
